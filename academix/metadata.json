@@ -1,0 +1,6 @@
+{
+  "name": "Academix School Portal",
+  "description": "A complete, production-ready school management system and public website, featuring admissions, portals for students, parents, teachers, and admins, payment integrations, and Laravel backend code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

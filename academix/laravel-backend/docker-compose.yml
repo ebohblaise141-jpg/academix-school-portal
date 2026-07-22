@@ -1,0 +1,59 @@
+services:
+  # Laravel App Service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: academix-laravel-app
+    container_name: academix-laravel-app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - academix-network
+
+  # Nginx Service
+  webserver:
+    image: nginx:alpine
+    container_name: academix-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - academix-network
+    depends_on:
+      - app
+
+  # MySQL Database Service
+  db:
+    image: mysql:8.3
+    container_name: academix-mysql-db
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: academix_school
+      MYSQL_ROOT_PASSWORD: root_secure_password_2026
+      MYSQL_USER: academix_user
+      MYSQL_PASSWORD: school_password_2026
+    volumes:
+      - academix-dbdata:/var/lib/mysql
+    networks:
+      - academix-network
+
+networks:
+  academix-network:
+    driver: bridge
+
+volumes:
+  academix-dbdata:
+    driver: local
